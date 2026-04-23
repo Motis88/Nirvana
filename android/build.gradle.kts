@@ -5,10 +5,10 @@ allprojects {
     }
     afterEvaluate {
         tasks.withType<JavaCompile>().configureEach {
-            options.release.set(17)
+            sourceCompatibility = "17"; targetCompatibility = "17"
         }
         tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-            kotlinOptions.jvmTarget = "17"
+            compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
 }
@@ -30,3 +30,6 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+
+
